@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Family Christmas Tree 2026 — Secret Holiday Gifts</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (Festive Serif) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#060f1d',
+                        pine: '#0d2622',
+                        gold: '#f6c85f',
+                        berry: '#e03e52',
+                        snow: '#f8fafc',
+                    },
+                    animation: {
+                        'twinkle': 'twinkle 3s ease-in-out infinite',
+                        'twinkle-delayed': 'twinkle 3s ease-in-out 1.5s infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'unwrap-pop': 'unwrapPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                        'lid-pop': 'lidPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                    },
+                    keyframes: {
+                        twinkle: {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.45', transform: 'scale(0.88)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        unwrapPop: {
+                            '0%': { opacity: '0', transform: 'scale(0.75) rotate(-4deg)' },
+                            '60%': { opacity: '1', transform: 'scale(1.04) rotate(2deg)' },
+                            '100%': { opacity: '1', transform: 'scale(1) rotate(0deg)' },
+                        },
+                        lidPop: {
+                            '0%': { transform: 'translateY(0) scale(1) rotate(0deg)' },
+                            '25%': { transform: 'translateY(-10px) scale(1.08) rotate(-5deg)' },
+                            '55%': { transform: 'translateY(-18px) scale(1.12) rotate(5deg)' },
+                            '100%': { transform: 'translateY(0) scale(1) rotate(0deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Winter Cabin Night Backdrop */
+        body {
+            background: radial-gradient(circle at 50% 0%, #132f52 0%, #081526 55%, #040a14 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 70;
+        }
+
+        .glass-card {
+            background: rgba(13, 27, 46, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+        }
+
+        .gift-box-btn {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease;
+            touch-action: manipulation;
+        }
+
+        .gift-box-btn:hover {
+            transform: translateY(-8px) scale(1.06);
+            filter: drop-shadow(0 12px 18px rgba(246, 200, 95, 0.3));
+            z-index: 30;
+        }
+
+        .gift-box-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Floating Hover Tag */
+        .gift-hover-tooltip {
+            opacity: 0;
+            transform: translateY(6px) scale(0.95);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            pointer-events: none;
+        }
+
+        .gift-box-btn:hover .gift-hover-tooltip,
+        .gift-box-btn:focus-visible .gift-hover-tooltip {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060f1d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a5f;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-midnight">
+
+    <!-- Falling Snow Background Canvas -->
+    <canvas id="snow-canvas"></canvas>
+    <!-- Festive Confetti Burst Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- OPTIONAL SHARED FAMILY PASSCODE GATE -->
+    <div id="passcode-gate" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-xl">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-6 sm:p-8 text-center border border-gold/30 shadow-2xl">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-900 flex items-center justify-center border border-emerald-400/30 shadow-lg">
+                <span class="text-3xl">🎄</span>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-2">
+                Private Family Tree
+            </span>
+            <h2 id="gate-family-title" class="font-serif text-2xl font-bold text-white mb-1">Our Family Christmas Tree</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mb-5">Enter our shared family passcode to view and place gifts under the tree.</p>
+            <form id="passcode-gate-form" class="space-y-3">
+                <input
+                    type="password"
+                    id="gate-passcode-input"
+                    placeholder="Enter family passcode"
+                    autocomplete="off"
+                    class="w-full px-4 py-3.5 rounded-xl bg-slate-950/90 border border-white/20 text-white text-center text-base tracking-widest placeholder:tracking-normal placeholder-slate-500 focus:outline-none focus:border-gold"
+                    required
+                >
+                <p id="gate-error-msg" class="hidden text-xs text-rose-400 font-semibold">Incorrect passcode. Please try again.</p>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-midnight font-bold text-sm shadow-lg hover:brightness-105 transition-all">
+                    Unlock Family Tree ✨
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Single-Tree Family App Shell -->
+    <div class="relative z-10 min-h-screen flex flex-col">
+        
+        <!-- Top Family Header & Countdown Bar -->
+        <header class="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-3">
+            <div class="glass-card rounded-3xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                
+                <!-- Family Title & Subtitle -->
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-900 flex items-center justify-center shadow-lg border border-emerald-400/30 shrink-0">
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L4.5 12h4l-3.5 6h5v4h4v-4h5l-3.5-6h4L12 2z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+                                Family Edition
+                            </span>
+                            <span id="global-lock-badge" class="inline-flex items-center gap-1.5 text-xs text-slate-300 font-medium">
+                                <span id="lock-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                                <span id="lock-status-label">Strictly Sealed Until Dec 25</span>
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 sm:gap-2 mt-1">
+                            <h1 id="family-tree-heading" class="font-serif text-xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight truncate">
+                                Our Family Christmas Tree 2026
+                            </h1>
+                            <button id="edit-family-title-btn" title="Rename Family Tree" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-gold transition-colors shrink-0" aria-label="Edit Family Tree Title">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                                </svg>
+                            </button>
+                            <button id="open-settings-btn" title="Family Passcode & Settings" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-gold transition-colors shrink-0" aria-label="Family Passcode Settings">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Christmas Countdown, Sound Toggle, Share Link & Primary Action -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                    <div class="px-3.5 py-2 rounded-2xl bg-slate-950/85 border border-white/10">
+                        <div id="countdown-label" class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">Unlocks Dec 25, 2026 in</div>
+                        <div id="countdown-timer" class="font-mono text-xs sm:text-sm md:text-base font-bold text-white">--d --h --m --s</div>
+                    </div>
+
+                    <button id="sound-toggle-btn" type="button" title="Toggle Festive Sound Effects" class="p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-gold transition-all" aria-label="Toggle Sound">
+                        <svg id="sound-icon-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/>
+                        </svg>
+                        <svg id="sound-icon-off" class="hidden w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                        </svg>
+                    </button>
+
+                    <button id="copy-link-btn" type="button" class="px-3.5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all">
+                        <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        <span>Copy Family Link</span>
+                    </button>
+
+                    <button id="open-give-gift-btn" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-gradient-to-r from-berry via-rose-600 to-red-600 hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 transition-all">
+                        <span>+ Place a Gift Under the Tree</span>
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- Toast Notification Banner -->
+        <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-full max-w-sm px-4"></div>
+
+        <!-- MAIN STAGE: ONE GRAND FAMILY CHRISTMAS TREE -->
+        <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12 pt-2">
+            
+            <!-- Cozy Snowy Cabin Night Stage -->
+            <div class="relative rounded-[36px] overflow-hidden border border-white/15 bg-gradient-to-b from-[#0b1e38] via-[#0e2942] to-[#0c2622] shadow-2xl">
+                
+                <!-- Moon & Twinkling Background Stars -->
+                <div class="absolute top-7 right-8 sm:right-14 pointer-events-none">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-100/95 shadow-[0_0_55px_rgba(254,243,199,0.55)]"></div>
+                </div>
+                <div class="absolute top-12 left-1/4 w-1.5 h-1.5 rounded-full bg-white animate-twinkle pointer-events-none"></div>
+                <div class="absolute top-20 left-1/3 w-1 h-1 rounded-full bg-amber-200 animate-twinkle-delayed pointer-events-none"></div>
+                <div class="absolute top-10 right-1/3 w-1.5 h-1.5 rounded-full bg-white animate-twinkle pointer-events-none"></div>
+
+                <!-- Cozy Silhouetted Winter Cabin on the Horizon (Left) -->
+                <svg viewBox="0 0 220 130" class="hidden md:block absolute bottom-44 left-6 w-48 h-auto opacity-85 pointer-events-none" aria-hidden="true">
+                    <!-- Chimney & Smoke -->
+                    <rect x="148" y="26" width="16" height="32" fill="#1e293b"/>
+                    <circle cx="156" cy="18" r="5" fill="#cbd5e1" opacity="0.25" class="animate-float"/>
+                    <circle cx="163" cy="10" r="7" fill="#cbd5e1" opacity="0.15" class="animate-float"/>
+                    <!-- Cabin Walls -->
+                    <rect x="35" y="62" width="145" height="62" rx="3" fill="#172033"/>
+                    <!-- Roof with Snow -->
+                    <polygon points="22,65 108,20 194,65" fill="#0f172a"/>
+                    <path d="M22 65 L108 20 L194 65" fill="none" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Warm Glowing Cabin Windows -->
+                    <rect x="55" y="78" width="26" height="24" rx="2" fill="#fbbf24"/>
+                    <line x1="68" y1="78" x2="68" y2="102" stroke="#78350f" stroke-width="2"/>
+                    <line x1="55" y1="90" x2="81" y2="90" stroke="#78350f" stroke-width="2"/>
+                    
+                    <rect x="132" y="78" width="26" height="24" rx="2" fill="#fbbf24"/>
+                    <line x1="145" y1="78" x2="145" y2="102" stroke="#78350f" stroke-width="2"/>
+                    <line x1="132" y1="90" x2="158" y2="90" stroke="#78350f" stroke-width="2"/>
+                    <!-- Cabin Door -->
+                    <rect x="96" y="84" width="22" height="40" rx="2" fill="#451a03"/>
+                    <circle cx="113" cy="105" r="2" fill="#fbbf24"/>
+                </svg>
+
+                <!-- Distant Pine Silhouettes (Right) -->
+                <svg viewBox="0 0 180 130" class="hidden md:block absolute bottom-44 right-8 w-40 h-auto opacity-70 pointer-events-none" aria-hidden="true">
+                    <polygon points="45,35 15,125 75,125" fill="#091d26"/>
+                    <polygon points="115,20 75,125 155,125" fill="#0b242e"/>
+                </svg>
+
+                <!-- Gift Counter Pill -->
+                <div class="absolute top-5 left-5 z-20 flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-white/15 shadow-lg">
+                    <span class="text-base">🎁</span>
+                    <span class="text-xs sm:text-sm font-semibold text-white">
+                        <span id="total-gift-count" class="text-gold font-bold">0</span> Family Gifts Under the Tree
+                    </span>
+                </div>
+
+                <!-- THE ONE GRAND ILLUSTRATED FAMILY CHRISTMAS TREE -->
+                <div class="relative w-full max-w-3xl mx-auto pt-12 sm:pt-14 px-4 flex flex-col items-center z-10">
+                    <svg viewBox="0 0 480 480" class="w-full max-w-[390px] sm:max-w-[470px] h-auto drop-shadow-[0_24px_40px_rgba(0,0,0,0.75)] select-none" aria-label="Grand Family Christmas Tree">
+                        <defs>
+                            <radialGradient id="grandStarGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+                                <stop offset="55%" stop-color="#facc15" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="grandTier1" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#16a34a"/>
+                                <stop offset="100%" stop-color="#065f46"/>
+                            </linearGradient>
+                            <linearGradient id="grandTier2" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#15803d"/>
+                                <stop offset="100%" stop-color="#064e3b"/>
+                            </linearGradient>
+                            <linearGradient id="grandTier3" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#166534"/>
+                                <stop offset="100%" stop-color="#022c22"/>
+                            </linearGradient>
+                            <linearGradient id="grandTier4" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#14532d"/>
+                                <stop offset="100%" stop-color="#022c22"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Sturdy Wooden Trunk -->
+                        <rect x="210" y="392" width="60" height="72" rx="7" fill="#451a03"/>
+                        <rect x="220" y="392" width="16" height="72" fill="#78350f" opacity="0.45"/>
+
+                        <!-- Tier 4 (Base Foliage) -->
+                        <path d="M240 230 L52 402 Q240 432 428 402 Z" fill="url(#grandTier4)"/>
+                        <path d="M68 388 Q125 412 175 394 Q240 420 305 394 Q355 412 412 388" fill="none" stroke="#e2e8f0" stroke-width="5.5" stroke-linecap="round" opacity="0.8"/>
+
+                        <!-- Tier 3 -->
+                        <path d="M240 165 L82 325 Q240 352 398 325 Z" fill="url(#grandTier3)"/>
+                        <path d="M96 312 Q150 334 195 318 Q240 340 285 318 Q330 334 384 312" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" opacity="0.82"/>
+
+                        <!-- Tier 2 -->
+                        <path d="M240 102 L112 246 Q240 270 368 246 Z" fill="url(#grandTier2)"/>
+                        <path d="M124 234 Q168 254 205 240 Q240 256 275 240 Q312 254 356 234" fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+
+                        <!-- Tier 1 (Top Foliage) -->
+                        <path d="M240 46 L144 172 Q240 192 336 172 Z" fill="url(#grandTier1)"/>
+                        <path d="M156 160 Q198 176 240 164 Q282 176 324 160" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+
+                        <!-- Warm Glowing Fairy Light Garlands -->
+                        <path d="M170 135 Q240 162 310 135" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 7" opacity="0.9"/>
+                        <path d="M135 208 Q240 245 345 208" fill="none" stroke="#fde047" stroke-width="2.6" stroke-dasharray="4 7" opacity="0.9"/>
+                        <path d="M105 286 Q240 330 375 286" fill="none" stroke="#fde047" stroke-width="2.8" stroke-dasharray="5 8" opacity="0.9"/>
+                        <path d="M75 362 Q240 410 405 362" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="5 8" opacity="0.9"/>
+
+                        <!-- Rich Baubles & Ornaments -->
+                        <circle cx="204" cy="126" r="7.5" fill="#ef4444" class="animate-twinkle"/>
+                        <circle cx="274" cy="138" r="7" fill="#facc15" class="animate-twinkle-delayed"/>
+                        <circle cx="238" cy="98" r="6.5" fill="#38bdf8" class="animate-twinkle"/>
+
+                        <circle cx="172" cy="202" r="8.5" fill="#facc15" class="animate-twinkle-delayed"/>
+                        <circle cx="242" cy="192" r="9" fill="#e11d48" class="animate-twinkle"/>
+                        <circle cx="306" cy="208" r="8" fill="#a855f7" class="animate-twinkle-delayed"/>
+                        <circle cx="210" cy="232" r="7.5" fill="#34d399" class="animate-twinkle"/>
+
+                        <circle cx="142" cy="282" r="9.5" fill="#e11d48" class="animate-twinkle"/>
+                        <circle cx="202" cy="298" r="9" fill="#38bdf8" class="animate-twinkle-delayed"/>
+                        <circle cx="256" cy="276" r="9.5" fill="#facc15" class="animate-twinkle"/>
+                        <circle cx="312" cy="300" r="9" fill="#fb7185" class="animate-twinkle-delayed"/>
+                        <circle cx="348" cy="278" r="8.5" fill="#34d399" class="animate-twinkle"/>
+
+                        <circle cx="110" cy="356" r="10" fill="#facc15" class="animate-twinkle-delayed"/>
+                        <circle cx="174" cy="374" r="9.5" fill="#e11d48" class="animate-twinkle"/>
+                        <circle cx="238" cy="354" r="10" fill="#a855f7" class="animate-twinkle-delayed"/>
+                        <circle cx="298" cy="376" r="9.5" fill="#38bdf8" class="animate-twinkle"/>
+                        <circle cx="366" cy="356" r="10" fill="#fb7185" class="animate-twinkle-delayed"/>
+
+                        <!-- Sparkling Star Topper -->
+                        <circle cx="240" cy="38" r="42" fill="url(#grandStarGlow)" class="animate-twinkle"/>
+                        <polygon 
+                            points="240,8 248,28 270,30 253,43 259,64 240,52 221,64 227,43 210,30 232,28" 
+                            fill="#fde047" 
+                            stroke="#fef9c3" 
+                            stroke-width="2"
+                        />
+                    </svg>
+                </div>
+
+                <!-- Snowy Ground & Family Gift Boxes Arrangement -->
+                <div class="relative z-20 -mt-10 pt-10 pb-10 px-4 sm:px-8 bg-gradient-to-b from-slate-100 via-slate-200 to-slate-300 text-slate-900 rounded-t-[52px] shadow-[0_-14px_40px_rgba(255,255,255,0.16)]">
+                    <div class="max-w-5xl mx-auto">
+                        
+                        <!-- Section Header & Recipient Filter Bar -->
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                            <div>
+                                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Gifts Nestled Under the Tree</h2>
+                                <p id="shelf-subtitle" class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                    Hover or tap any wrapped box to check the gift tag. Contents unlock strictly on <strong>December 25</strong>.
+                                </p>
+                            </div>
+                            <button id="shelf-add-gift-btn" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                                + Add Family Gift
+                            </button>
+                        </div>
+
+                        <!-- Filter by Recipient Pill Bar -->
+                        <div id="recipient-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-3 mb-5">
+                            <!-- Filter pills dynamically injected here -->
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="gifts-loading-state" class="py-12 text-center">
+                            <div class="w-10 h-10 border-4 border-slate-400 border-t-berry rounded-full animate-spin mx-auto mb-3"></div>
+                            <p class="text-sm font-medium text-slate-600">Checking under the tree for family gifts...</p>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="empty-gifts-state" class="hidden py-12 px-4 text-center rounded-3xl border-2 border-dashed border-slate-400/70 bg-white/60">
+                            <div class="text-5xl mb-3">🎄</div>
+                            <h3 id="empty-state-title" class="font-serif text-xl font-bold text-slate-800">No gifts under the family tree yet!</h3>
+                            <p id="empty-state-desc" class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mt-1 mb-5">
+                                Be the first family member to wrap balloons, sweets, chocolates, Christmas cash, or a heartfelt letter!
+                            </p>
+                            <button id="empty-add-gift-btn" class="px-6 py-3 rounded-xl bg-berry hover:bg-rose-700 text-white text-sm font-bold shadow-md transition-all">
+                                🎁 Place the First Family Gift
+                            </button>
+                        </div>
+
+                        <!-- Interactive Custom-Decorated Gift Boxes Grid -->
+                        <div id="gifts-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5 pt-2">
+                            <!-- Gift boxes dynamically injected here -->
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="w-full max-w-6xl mx-auto px-4 py-6 text-center text-xs text-slate-400">
+            Our Family Christmas Tree • Strictly sealed until December 25, 2026 at 12:00 AM
+        </footer>
+    </div>
+
+    <!-- MODAL 1: EDIT FAMILY TREE TITLE -->
+    <div id="modal-edit-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-md rounded-3xl p-6 relative border border-white/15">
+            <button id="close-title-modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white">✕</button>
+            <h3 class="font-serif text-2xl font-bold text-white mb-1">Customize Family Header</h3>
+            <p class="text-xs text-slate-400 mb-4">Set your family's name at the top of the shared tree.</p>
+            <form id="edit-title-form" class="space-y-4">
+                <input 
+                    type="text" 
+                    id="family-title-input" 
+                    maxlength="55" 
+                    placeholder="e.g. The Johnson Family Tree 2026" 
+                    class="w-full px-4 py-3 rounded-xl bg-slate-950/85 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold text-sm"
+                    required
+                >
+                <button type="submit" class="w-full py-3 rounded-xl bg-gold text-midnight font-bold text-sm hover:brightness-105 transition-all">
+                    Save Family Title
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 1B: FAMILY PASSCODE SETTINGS -->
+    <div id="modal-settings" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-md rounded-3xl p-6 relative border border-white/15">
+            <button id="close-settings-modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white">✕</button>
+            <h3 class="font-serif text-2xl font-bold text-white mb-1">Family Passcode Gate</h3>
+            <p class="text-xs text-slate-400 mb-4">Optionally protect this tree with a shared passcode for family members. Leave blank to keep the tree open to anyone with the link.</p>
+            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 mb-4">
+                <span class="text-xs font-semibold text-slate-300">Current Status:</span>
+                <span id="settings-passcode-status" class="text-xs font-bold text-emerald-300">Disabled (Open)</span>
+            </div>
+            <form id="settings-passcode-form" class="space-y-3">
+                <input
+                    type="text"
+                    id="settings-passcode-input"
+                    maxlength="32"
+                    placeholder="Set new family passcode (or leave blank)"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-950/85 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold text-sm"
+                >
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gold text-midnight font-bold text-sm hover:brightness-105 transition-all">
+                        Save Passcode
+                    </button>
+                    <button type="button" id="disable-passcode-btn" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-rose-600/30 border border-white/10 text-xs font-bold text-rose-200 transition-all">
+                        Disable
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: GIVE A GIFT (FAMILY MEMBER TO FAMILY MEMBER + GIFT TYPE + BOX DECORATION) -->
+    <div id="modal-give-gift" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card w-full max-w-2xl rounded-3xl p-5 sm:p-7 relative border border-white/15 my-auto max-h-[92vh] overflow-y-auto">
+            <button id="close-give-modal" class="sticky top-0 float-right z-20 w-9 h-9 rounded-full bg-slate-900/90 hover:bg-white/20 border border-white/15 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Close modal">
+                ✕
+            </button>
+
+            <div class="mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-gold">Family Secret Santa & Gifts</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">Prepare & Wrap a Family Gift</h3>
+                <p class="text-xs text-slate-300 mt-1">Choose who it's from, who it's for, what's inside, and decorate the box!</p>
+            </div>
+
+            <form id="give-gift-form" class="space-y-6">
+                
+                <!-- STEP 1: FROM & TO (FAMILY MEMBERS) -->
+                <div class="p-4 rounded-2xl bg-slate-950/60 border border-white/10 space-y-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">1. Who is this gift between?</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Sender (From) -->
+                        <div>
+                            <label for="gift-sender" class="block text-xs font-semibold text-slate-300 mb-1.5">From (Your Name)</label>
+                            <input 
+                                type="text" 
+                                id="gift-sender" 
+                                maxlength="28"
+                                placeholder="e.g. Mom, Dad, Alex..." 
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold text-sm"
+                                required
+                            >
+                            <div class="flex flex-wrap gap-1.5 mt-2" data-quick-target="gift-sender">
+                                <button type="button" class="quick-name-chip px-2 py-0.5 rounded-md bg-white/10 hover:bg-gold hover:text-midnight text-[11px] font-medium text-slate-200 transition-colors">Mom</button>
+                                <button type="button" class="quick-name-chip px-2 py-0.5 rounded-md bg-white/10 hover:bg-gold hover:text-midnight text-[11px] font-medium text-slate-200 transition-colors">Dad</button>
+                                <button type="button" class="quick-name-chip px-2 py-0.5 rounded-md bg-white/10 hover:bg-gold hover:text-midnight text-[11px] font-medium text-slate-200 transition-colors">Grandma</button>
+                                <button type="button" class="quick-name-chip px-2 py-0.5 rounded-md bg-white/10 hover:bg-gold hover:text-midnight text-[11px] font-medium text-slate-200 transition-colors">Grandpa</button>
+                            </div>
+                        </div>
+
+                        <!-- Recipient (To) -->
+                        <div>
+                            <label for="gift-recipient" class="block text-xs font-semibold text-slate-300 mb-1.5">To (Family Member)</label>
+                            <input 
+                                type="text" 
+                                id="gift-recipient" 
+                                maxlength="28"
+                                placeholder="e.g. Sister, Brother, Everyone..." 
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold text-sm"
+                                required
+                            >
+                            <div class="flex flex-wrap gap-1.5 mt-2" data-quick-target="gift-recipient">
+                                <button type="button" class="quick-name-chip px-2 py-0.5 rounded-md bg-white/10 hover:bg-gold hover:text-midnight text-[11px] font-medium text-slate-200 transition-colors">Mom</button>
+                                <button type="button" class="quick-name-chip px-2 py-0.5 rounded-md bg-white/10 hover:bg-gold hover:text-midnight text-[11px] font-medium text-slate-200 transition-colors">Dad</button>
+                                <button type="button" class="quick-name-chip px-2 py-0.5 rounded-md bg-white/10 hover:bg-gold hover:text-midnight text-[11px] font-medium text-slate-200 transition-colors">Everyone</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: GIFT INSIDE (BALLOONS, SWEETS, CHOCOLATE, MONEY, XMAS LETTER) -->
+                <div class="p-4 rounded-2xl bg-slate-950/60 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">2. Choose What's Inside the Gift</span>
+                        <span class="text-[11px] text-amber-300/90">Hidden until Dec 25</span>
+                    </div>
+
+                    <div id="gift-item-picker" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                        <!-- Gift item cards injected via JS -->
+                    </div>
+
+                    <!-- Optional Gift Detail / Amount Input -->
+                    <div id="gift-detail-wrapper" class="pt-1">
+                        <label id="gift-detail-label" for="gift-detail-input" class="block text-xs font-medium text-slate-300 mb-1">Optional Gift Detail</label>
+                        <input 
+                            type="text" 
+                            id="gift-detail-input" 
+                            maxlength="60"
+                            placeholder="e.g. $50 Christmas Cash, Dark Truffles, Golden Foil Balloons..." 
+                            class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold text-xs sm:text-sm"
+                        >
+                    </div>
+                </div>
+
+                <!-- STEP 3: GIFT BOX DECORATION CUSTOMIZER + LIVE MINIATURE PREVIEW -->
+                <div class="p-4 rounded-2xl bg-slate-950/60 border border-white/10 space-y-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">3. Decorate Your Gift Box</div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                        <!-- Live Miniature Preview Card -->
+                        <div class="md:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-800 border border-white/15 text-center">
+                            <span class="text-[10px] uppercase tracking-widest text-gold font-bold mb-2">Live Box Preview</span>
+                            <div id="live-box-preview" class="w-28 h-28 flex items-center justify-center my-1"></div>
+                            <div id="live-preview-summary" class="text-[11px] text-slate-300 mt-2 leading-tight">
+                                Classic Crimson Red • Satin Gold Bow
+                            </div>
+                        </div>
+
+                        <!-- Customization Controls -->
+                        <div class="md:col-span-7 space-y-3">
+                            <!-- Box Color -->
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Box Color</label>
+                                <div id="picker-box-color" class="flex flex-wrap gap-2"></div>
+                            </div>
+
+                            <!-- Ribbon & Bow Style -->
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Ribbon & Bow</label>
+                                <div id="picker-ribbon-style" class="grid grid-cols-2 gap-1.5"></div>
+                            </div>
+
+                            <!-- Box Pattern / Decoration -->
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Wrapping Pattern</label>
+                                <div id="picker-box-pattern" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+
+                            <!-- Gift Tag Sticker -->
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Gift Tag Sticker</label>
+                                <div id="picker-tag-sticker" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: SECRET CHRISTMAS MESSAGE -->
+                <div>
+                    <div class="flex justify-between mb-1.5">
+                        <label for="gift-message" class="block text-xs font-bold uppercase tracking-wider text-emerald-300">4. Secret Christmas Note</label>
+                        <span id="msg-char-count" class="text-[11px] text-slate-400">0 / 450</span>
+                    </div>
+                    <textarea 
+                        id="gift-message" 
+                        rows="3" 
+                        maxlength="450"
+                        placeholder="Write a warm Christmas message for your family member (revealed on Dec 25)..." 
+                        class="w-full px-4 py-3 rounded-xl bg-slate-950/85 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-gold text-sm resize-none"
+                        required
+                    ></textarea>
+                </div>
+
+                <button 
+                    type="submit" 
+                    id="submit-gift-btn"
+                    class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-berry via-rose-600 to-red-600 hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-600/30 transition-all"
+                >
+                    Wrap & Place Under the Family Tree 🎄
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: INSPECT / UNWRAP FAMILY GIFT (STRICT DEC 25 ENFORCEMENT) -->
+    <div id="modal-inspect-gift" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 relative border border-white/15">
+            <button id="close-inspect-modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Close modal">
+                ✕
+            </button>
+
+            <!-- Custom Decorated Gift Box Preview -->
+            <div id="inspect-box-preview" class="w-28 h-28 mx-auto mb-3 flex items-center justify-center"></div>
+
+            <!-- STATE A: STRICTLY LOCKED BEFORE DECEMBER 25 -->
+            <div id="inspect-locked-view" class="text-center space-y-4">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
+                    <span>🔒</span>
+                    <span>Strictly Sealed Until Dec 25</span>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                    <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Family Gift Tag</div>
+                    <div class="font-serif text-xl sm:text-2xl font-bold text-white">
+                        To: <span id="locked-recipient-name" class="text-gold">Family</span>
+                    </div>
+                    <div class="text-sm text-slate-200">
+                        From: <strong id="locked-sender-name" class="text-emerald-300">Member</strong>
+                    </div>
+                    <p id="locked-date-label" class="text-[11px] text-slate-400 pt-1">Placed under the tree</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-950/85 border border-white/10 space-y-1.5">
+                    <p class="text-xs text-slate-300">What's inside & the note stay hidden until Christmas Day:</p>
+                    <div id="modal-countdown-timer" class="font-mono text-lg font-bold text-gold">--d --h --m --s</div>
+                    <p class="text-[11px] text-slate-500">Opens December 25, 2026 at 12:00 AM</p>
+                </div>
+
+                <button id="locked-ok-btn" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition-all">
+                    Put Back Under the Tree
+                </button>
+            </div>
+
+            <!-- STATE B: UNWRAPPED ON/AFTER DECEMBER 25 -->
+            <div id="inspect-unlocked-view" class="hidden space-y-4 animate-unwrap-pop">
+                <div class="text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold mb-2">
+                        ✨ Merry Christmas! Gift Unwrapped
+                    </span>
+                    <h3 class="font-serif text-2xl font-bold text-white">
+                        For <span id="unlocked-recipient-name" class="text-gold">Family</span>
+                    </h3>
+                    <p class="text-xs text-slate-300 mt-0.5">
+                        From <strong id="unlocked-sender-name" class="text-emerald-300">Member</strong> • <span id="unlocked-date-label" class="text-slate-400"></span>
+                    </p>
+                </div>
+
+                <!-- Revealed Gift Item Card (Balloons, Sweets, Chocolate, Money, or Xmas Letter) -->
+                <div id="revealed-gift-banner" class="p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-rose-500/20 to-emerald-500/20 border border-gold/40 flex items-center gap-3.5">
+                    <div id="revealed-gift-icon" class="w-14 h-14 rounded-2xl bg-slate-950/70 flex items-center justify-center shrink-0"></div>
+                    <div class="min-w-0">
+                        <div class="text-[10px] uppercase tracking-widest text-gold font-bold">Gift Inside</div>
+                        <div id="revealed-gift-title" class="font-serif text-lg font-bold text-white truncate">Festive Gift</div>
+                        <div id="revealed-gift-detail" class="text-xs text-amber-200 font-medium truncate"></div>
+                    </div>
+                </div>
+
+                <!-- Holiday Card Message Box -->
+                <div class="p-5 rounded-2xl bg-[#fffdf7] text-slate-900 shadow-inner border-2 border-amber-200 relative">
+                    <div class="text-amber-500 text-lg leading-none mb-1">❝</div>
+                    <p id="unlocked-message-body" class="font-serif text-base sm:text-lg leading-relaxed whitespace-pre-wrap text-slate-800"></p>
+                    <div class="text-right text-xs font-semibold text-rose-700 mt-3">— With Love, Merry Christmas! 🎄</div>
+                </div>
+
+                <button id="unlocked-done-btn" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition-all">
+                    Close Card
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Firebase SDK & Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            addDoc, 
+            updateDoc,
+            collection, 
+            onSnapshot 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 1. FIREBASE INITIALIZATION & AUTH GUARD
+        // ==========================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'family-xmas-tree-2026';
+        const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+        
+        let app = null;
+        let auth = null;
+        let db = null;
+        let currentUser = null;
+        let authReadyPromise = null;
+
+        if (firebaseConfig) {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            authReadyPromise = new Promise((resolve) => {
+                const initAuth = async () => {
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    } catch (err) {
+                        console.error("Auth initialization error:", err);
+                    }
+                };
+                initAuth();
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUser = user;
+                        resolve(user);
+                    }
+                });
+            });
+        }
+
+        // ==========================================
+        // 2. STRICT DECEMBER 25 UNLOCK ENFORCEMENT
+        // ==========================================
+        // Strictly locked until December 25, 2026 at 00:00:00 (and any future Dec 25 if year >= 2027)
+        function getStrictUnlockTimestamp() {
+            const now = new Date();
+            const targetYear = Math.max(2026, now.getFullYear());
+            return new Date(targetYear, 11, 25, 0, 0, 0, 0).getTime();
+        }
+
+        function isChristmasUnlocked() {
+            return Date.now() >= getStrictUnlockTimestamp();
+        }
+
+        function formatCountdown(msRemaining) {
+            if (msRemaining <= 0) return "00d 00h 00m 00s";
+            const totalSeconds = Math.floor(msRemaining / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+        }
+
+        // ==========================================
+        // 3. GIFT TYPES & DECORATION CATALOGS
+        // ==========================================
+        const GIFT_TYPES = [
+            {
+                id: 'balloons',
+                label: 'Balloons',
+                fullTitle: 'Festive Balloons',
+                placeholder: 'e.g. Bouquet of red & gold helium balloons!',
+                svg: `<svg viewBox="0 0 64 64" class="w-9 h-9"><path d="M24 38 Q22 50 26 58" stroke="#cbd5e1" stroke-width="2" fill="none"/><path d="M40 34 Q42 48 38 58" stroke="#cbd5e1" stroke-width="2" fill="none"/><ellipse cx="23" cy="22" rx="11" ry="14" fill="#ef4444"/><ellipse cx="41" cy="19" rx="11" ry="14" fill="#facc15"/><circle cx="19" cy="17" r="2.5" fill="#fca5a5"/><circle cx="37" cy="14" r="2.5" fill="#fef08a"/></svg>`
+            },
+            {
+                id: 'sweets',
+                label: 'Sweets',
+                fullTitle: 'Assorted Sweets & Candy',
+                placeholder: 'e.g. Peppermint candy canes & gummy treats!',
+                svg: `<svg viewBox="0 0 64 64" class="w-9 h-9"><polygon points="10,24 22,30 16,42" fill="#f43f5e"/><polygon points="54,40 42,34 48,22" fill="#f43f5e"/><circle cx="32" cy="32" r="14" fill="#fb7185"/><path d="M22 28 Q32 20 42 28 M22 36 Q32 44 42 36" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'chocolate',
+                label: 'Chocolate',
+                fullTitle: 'Luxury Chocolates',
+                placeholder: 'e.g. Box of hazelnut pralines & dark truffles!',
+                svg: `<svg viewBox="0 0 64 64" class="w-9 h-9"><rect x="16" y="10" width="32" height="44" rx="4" fill="#5c2d16"/><rect x="20" y="14" width="10" height="8" rx="1.5" fill="#7c3f20"/><rect x="34" y="14" width="10" height="8" rx="1.5" fill="#7c3f20"/><rect x="20" y="25" width="10" height="8" rx="1.5" fill="#7c3f20"/><rect x="34" y="25" width="10" height="8" rx="1.5" fill="#7c3f20"/><path d="M14 34 L50 30 L50 54 L14 54 Z" fill="#dc2626"/><path d="M14 34 L50 30" stroke="#facc15" stroke-width="3"/></svg>`
+            },
+            {
+                id: 'money',
+                label: 'Money',
+                fullTitle: 'Christmas Cash Envelope',
+                placeholder: 'e.g. $50 / ₦50,000 holiday treat money!',
+                svg: `<svg viewBox="0 0 64 64" class="w-9 h-9"><rect x="10" y="18" width="44" height="30" rx="5" fill="#16a34a" stroke="#bbf7d0" stroke-width="2"/><circle cx="32" cy="33" r="8" fill="#15803d" stroke="#fde047" stroke-width="2"/><text x="32" y="37" text-anchor="middle" fill="#fde047" font-size="12" font-weight="bold">$</text></svg>`
+            },
+            {
+                id: 'letter',
+                label: 'Xmas Letter',
+                fullTitle: 'Heartfelt Xmas Letter',
+                placeholder: 'e.g. A special Christmas card written just for you',
+                svg: `<svg viewBox="0 0 64 64" class="w-9 h-9"><rect x="10" y="16" width="44" height="32" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><path d="M11 18 L32 35 L53 18" fill="none" stroke="#d97706" stroke-width="2.5"/><circle cx="32" cy="34" r="5" fill="#dc2626"/></svg>`
+            }
+        ];
+
+        const BOX_COLORS = [
+            { id: 'crimson', name: 'Classic Crimson Red', box: '#dc2626', lid: '#b91c1c', swatch: '#dc2626' },
+            { id: 'emerald', name: 'Emerald Forest', box: '#059669', lid: '#047857', swatch: '#059669' },
+            { id: 'royal', name: 'Royal Midnight Blue', box: '#1d4ed8', lid: '#1e3a8a', swatch: '#1d4ed8' },
+            { id: 'gold', name: 'Warm Gold', box: '#d97706', lid: '#b45309', swatch: '#f59e0b' },
+            { id: 'pearl', name: 'Snowy Pearl', box: '#e2e8f0', lid: '#cbd5e1', swatch: '#f8fafc' },
+            { id: 'plum', name: 'Plum Velvet', box: '#7e22ce', lid: '#6b21a8', swatch: '#7e22ce' }
+        ];
+
+        const RIBBON_STYLES = [
+            { id: 'satin-gold', name: 'Satin Gold Bow', color: '#facc15', stripe: null },
+            { id: 'candy-cane', name: 'Candy-Cane Striped', color: '#ffffff', stripe: '#ef4444' },
+            { id: 'silver-silk', name: 'Silver Silk Ribbon', color: '#e2e8f0', stripe: null },
+            { id: 'scarlet-velvet', name: 'Scarlet Velvet', color: '#e11d48', stripe: null }
+        ];
+
+        const BOX_PATTERNS = [
+            { id: 'solid', name: 'Solid Glossy' },
+            { id: 'dots', name: 'Festive Polka Dots' },
+            { id: 'snowflakes', name: 'Winter Snowflakes' },
+            { id: 'stripes', name: 'Diagonal Stripes' },
+            { id: 'stars', name: 'Starry Sparkle' }
+        ];
+
+        const TAG_STICKERS = [
+            { id: 'holly', name: 'Holly Berry', emoji: '🌿' },
+            { id: 'gingerbread', name: 'Gingerbread', emoji: '🍪' },
+            { id: 'candycane', name: 'Candy Cane', emoji: '🍬' },
+            { id: 'bell', name: 'Jingle Bell', emoji: '🔔' },
+            { id: 'reindeer', name: 'Reindeer', emoji: '🦌' }
+        ];
+
+        // ==========================================
+        // 4. CUSTOM DECORATED GIFT BOX SVG RENDERER
+        // ==========================================
+        let uidCounter = 0;
+
+        function renderCustomGiftBoxSVG(dec = {}, sizeClass = "w-20 h-20") {
+            const colorObj = BOX_COLORS.find(c => c.id === dec.boxColor) || BOX_COLORS[0];
+            const ribbonObj = RIBBON_STYLES.find(r => r.id === dec.ribbonStyle) || RIBBON_STYLES[0];
+            const patternId = dec.pattern || 'solid';
+            const stickerObj = TAG_STICKERS.find(s => s.id === dec.sticker) || TAG_STICKERS[0];
+
+            uidCounter += 1;
+            const clipId = `box-clip-${uidCounter}`;
+            const ribbonGradId = `rib-grad-${uidCounter}`;
+
+            // Pattern overlay inside box body (x:14..66, y:33..73)
+            let patternSVG = '';
+            const patternFill = colorObj.id === 'pearl' ? '#94a3b8' : '#ffffff';
+            if (patternId === 'dots') {
+                patternSVG = `
+                    <g fill="${patternFill}" opacity="0.28">
+                        <circle cx="22" cy="41" r="2.3"/><circle cx="31" cy="48" r="2.3"/><circle cx="22" cy="56" r="2.3"/><circle cx="30" cy="65" r="2.3"/>
+                        <circle cx="50" cy="41" r="2.3"/><circle cx="58" cy="48" r="2.3"/><circle cx="50" cy="56" r="2.3"/><circle cx="58" cy="65" r="2.3"/>
+                    </g>
+                `;
+            } else if (patternId === 'snowflakes') {
+                patternSVG = `
+                    <g stroke="${patternFill}" stroke-width="1.4" stroke-linecap="round" opacity="0.45">
+                        <path d="M23 39v8M19 43h8M20 40l6 6M26 40l-6 6"/>
+                        <path d="M25 57v8M21 61h8M22 58l6 6M28 58l-6 6"/>
+                        <path d="M55 39v8M51 43h8M52 40l6 6M58 40l-6 6"/>
+                        <path d="M53 57v8M49 61h8M50 58l6 6M56 58l-6 6"/>
+                    </g>
+                `;
+            } else if (patternId === 'stripes') {
+                patternSVG = `
+                    <g stroke="${patternFill}" stroke-width="3" opacity="0.22" clip-path="url(#${clipId})">
+                        <line x1="10" y1="45" x2="35" y2="20"/>
+                        <line x1="10" y1="60" x2="50" y2="20"/>
+                        <line x1="10" y1="75" x2="65" y2="20"/>
+                        <line x1="25" y1="75" x2="72" y2="28"/>
+                        <line x1="40" y1="75" x2="72" y2="43"/>
+                    </g>
+                `;
+            } else if (patternId === 'stars') {
+                patternSVG = `
+                    <g fill="#fde047" opacity="0.55">
+                        <polygon points="23,38 24.5,41.5 28,42 25.3,44.3 26,48 23,46 20,48 20.7,44.3 18,42 21.5,41.5"/>
+                        <polygon points="56,41 57.2,44 60,44.3 57.8,46.2 58.4,49 56,47.4 53.6,49 54.2,46.2 52,44.3 54.8,44"/>
+                        <polygon points="26,58 27.2,61 30,61.3 27.8,63.2 28.4,66 26,64.4 23.6,66 24.2,63.2 22,61.3 24.8,61"/>
+                        <polygon points="53,58 54.2,61 57,61.3 54.8,63.2 55.4,66 53,64.4 50.6,66 51.2,63.2 49,61.3 51.8,61"/>
+                    </g>
+                `;
+            }
+
+            // Candy-cane striped ribbon definition if selected
+            const defsSVG = ribbonObj.stripe
+                ? `<defs>
+                    <clipPath id="${clipId}"><rect x="14" y="33" width="52" height="40" rx="5"/></clipPath>
+                    <pattern id="${ribbonGradId}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                        <rect width="4" height="8" fill="${ribbonObj.color}"/>
+                        <rect x="4" width="4" height="8" fill="${ribbonObj.stripe}"/>
+                    </pattern>
+                   </defs>`
+                : `<defs>
+                    <clipPath id="${clipId}"><rect x="14" y="33" width="52" height="40" rx="5"/></clipPath>
+                   </defs>`;
+
+            const ribbonFill = ribbonObj.stripe ? `url(#${ribbonGradId})` : ribbonObj.color;
+            const bowStroke = ribbonObj.id === 'silver-silk' || ribbonObj.id === 'candy-cane' ? '#94a3b8' : 'none';
+
+            return `
+                <svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md select-none" aria-hidden="true">
+                    ${defsSVG}
+                    <!-- Bow Loops -->
+                    <path d="M40 22 C27 7, 14 16, 25 24 C31 27, 37 24, 40 22 Z" fill="${ribbonFill}" stroke="${bowStroke}" stroke-width="0.8"/>
+                    <path d="M40 22 C53 7, 66 16, 55 24 C49 27, 43 24, 40 22 Z" fill="${ribbonFill}" stroke="${bowStroke}" stroke-width="0.8"/>
+                    
+                    <!-- Box Body -->
+                    <rect x="14" y="33" width="52" height="40" rx="5" fill="${colorObj.box}"/>
+                    ${patternSVG}
+                    
+                    <!-- Vertical & Horizontal Ribbons on Body -->
+                    <rect x="35" y="33" width="10" height="40" fill="${ribbonFill}"/>
+                    <rect x="14" y="49" width="52" height="8" fill="${ribbonFill}" opacity="0.92"/>
+                    
+                    <!-- Lid Shadow -->
+                    <rect x="14" y="33" width="52" height="4" fill="#000000" opacity="0.2"/>
+                    
+                    <!-- Box Lid -->
+                    <rect x="10" y="21" width="60" height="12" rx="4" fill="${colorObj.lid}"/>
+                    <rect x="35" y="21" width="10" height="12" fill="${ribbonFill}"/>
+                    
+                    <!-- Center Bow Knot -->
+                    <circle cx="40" cy="22" r="4.8" fill="${ribbonObj.stripe ? ribbonObj.stripe : ribbonObj.color}"/>
+
+                    <!-- Hanging Gift Tag with Sticker -->
+                    <g transform="translate(47, 27) rotate(10)">
+                        <line x1="0" y1="0" x2="3" y2="5" stroke="#fde047" stroke-width="1.2"/>
+                        <rect x="0" y="4" width="16" height="18" rx="3" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+                        <text x="8" y="16.5" text-anchor="middle" font-size="10">${stickerObj.emoji}</text>
+                    </g>
+                </svg>
+            `;
+        }
+
+        // ==========================================
+        // 5. STATE & REAL-TIME FIRESTORE SYNC
+        // ==========================================
+        let familyGifts = [];
+        let activeRecipientFilter = 'ALL';
+        let selectedInspectGift = null;
+
+        // Form customization state
+        let draftGift = {
+            giftType: 'balloons',
+            boxColor: 'crimson',
+            ribbonStyle: 'satin-gold',
+            pattern: 'solid',
+            sticker: 'holly'
+        };
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-rose-950/95 border-rose-500/40 text-rose-100'
+                : 'bg-slate-900/95 border-gold/40 text-white';
+            toast.className = `px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-medium text-center transition-all duration-300 transform translate-y-2 opacity-0 ${colors}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function formatShortDate(timestamp) {
+            if (!timestamp) return 'just now';
+            return new Date(timestamp).toLocaleDateString(undefined, {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+
+        async function initSharedFamilyTree() {
+            if (!db) {
+                document.getElementById('gifts-loading-state').classList.add('hidden');
+                renderRecipientFilterBar();
+                renderGiftsUnderTree();
+                return;
+            }
+
+            try {
+                await authReadyPromise;
+            } catch (err) {
+                console.error("Auth failed before initSharedFamilyTree:", err);
+                document.getElementById('gifts-loading-state').classList.add('hidden');
+                return;
+            }
+
+            // 1. Listen to Shared Family Tree Settings (e.g., Family Header Title & Passcode)
+            const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_tree_meta', 'main');
+            onSnapshot(
+                settingsDocRef,
+                (docSnap) => {
+                    if (docSnap.exists() && docSnap.data().title) {
+                        const titleText = docSnap.data().title;
+                        document.getElementById('family-tree-heading').textContent = titleText;
+                        document.getElementById('gate-family-title').textContent = titleText;
+                    }
+                },
+                (err) => console.error("Error syncing family header:", err)
+            );
+
+            // 1B. Listen to Shared Family Passcode (`settings/tree`)
+            const treeSettingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'tree');
+            onSnapshot(
+                treeSettingsDocRef,
+                (docSnap) => {
+                    const data = docSnap.exists() ? docSnap.data() : {};
+                    familyPasscode = (data.passcode || '').trim();
+                    updatePasscodeGateUI();
+                },
+                (err) => console.error("Error syncing tree settings:", err)
+            );
+
+            // 2. Listen to Shared Family Gifts Collection (`family_gifts`)
+            const familyGiftsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'family_gifts');
+            onSnapshot(
+                familyGiftsColRef,
+                (snapshot) => {
+                    const items = [];
+                    snapshot.forEach((docSnap) => {
+                        items.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    // Sort chronologically in memory
+                    items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                    familyGifts = items;
+
+                    document.getElementById('gifts-loading-state').classList.add('hidden');
+                    renderRecipientFilterBar();
+                    renderGiftsUnderTree();
+                },
+                (err) => {
+                    console.error("Error listening to family_gifts:", err);
+                    document.getElementById('gifts-loading-state').classList.add('hidden');
+                    showToast("Could not sync family gifts in real time.", "error");
+                }
+            );
+        }
+
+        // ==========================================
+        // 6. RECIPIENT FILTER BAR & GIFT SHELF RENDER
+        // ==========================================
+        function renderRecipientFilterBar() {
+            const bar = document.getElementById('recipient-filter-bar');
+            bar.innerHTML = '';
+
+            // Gather unique recipient names (case-insensitive deduplication)
+            const recipientMap = new Map();
+            familyGifts.forEach((g) => {
+                const raw = (g.recipientName || '').trim();
+                if (raw) {
+                    const key = raw.toLowerCase();
+                    if (!recipientMap.has(key)) {
+                        recipientMap.set(key, raw);
+                    }
+                }
+            });
+
+            if (activeRecipientFilter !== 'ALL' && !recipientMap.has(activeRecipientFilter)) {
+                activeRecipientFilter = 'ALL';
+            }
+
+            // "All Gifts" Pill
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            const isAllActive = activeRecipientFilter === 'ALL';
+            allBtn.className = `px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+                isAllActive
+                    ? 'bg-slate-900 text-gold shadow-sm'
+                    : 'bg-white/75 hover:bg-white text-slate-700 border border-slate-300'
+            }`;
+            allBtn.textContent = `All Gifts (${familyGifts.length})`;
+            allBtn.addEventListener('click', () => {
+                activeRecipientFilter = 'ALL';
+                renderRecipientFilterBar();
+                renderGiftsUnderTree();
+            });
+            bar.appendChild(allBtn);
+
+            // "For [Name]" Pills
+            recipientMap.forEach((displayName, key) => {
+                const count = familyGifts.filter(g => (g.recipientName || '').trim().toLowerCase() === key).length;
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                const isSelected = activeRecipientFilter === key;
+                pill.className = `px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+                    isSelected
+                        ? 'bg-berry text-white shadow-sm'
+                        : 'bg-white/75 hover:bg-white text-slate-700 border border-slate-300'
+                }`;
+                pill.textContent = `For ${displayName} (${count})`;
+                pill.addEventListener('click', () => {
+                    activeRecipientFilter = key;
+                    renderRecipientFilterBar();
+                    renderGiftsUnderTree();
+                });
+                bar.appendChild(pill);
+            });
+        }
+
+        function renderGiftsUnderTree() {
+            const unlocked = isChristmasUnlocked();
+            const totalCountEl = document.getElementById('total-gift-count');
+            const emptyState = document.getElementById('empty-gifts-state');
+            const grid = document.getElementById('gifts-grid');
+            const subtitle = document.getElementById('shelf-subtitle');
+
+            totalCountEl.textContent = familyGifts.length;
+
+            if (unlocked) {
+                subtitle.innerHTML = `🎄 <strong>Merry Christmas!</strong> Tap any family gift box to unwrap what's inside.`;
+            } else {
+                subtitle.innerHTML = `Hover or tap any wrapped box to check the gift tag. Contents unlock strictly on <strong>December 25</strong>.`;
+            }
+
+            const filteredGifts = activeRecipientFilter === 'ALL'
+                ? familyGifts
+                : familyGifts.filter(g => (g.recipientName || '').trim().toLowerCase() === activeRecipientFilter);
+
+            if (filteredGifts.length === 0) {
+                emptyState.classList.remove('hidden');
+                grid.classList.add('hidden');
+                if (activeRecipientFilter !== 'ALL') {
+                    document.getElementById('empty-state-title').textContent = 'No gifts found for this filter';
+                    document.getElementById('empty-state-desc').textContent = 'Switch back to "All Gifts" or add a gift for this family member!';
+                } else {
+                    document.getElementById('empty-state-title').textContent = 'No gifts under the family tree yet!';
+                    document.getElementById('empty-state-desc').textContent = 'Be the first family member to wrap balloons, sweets, chocolates, Christmas cash, or a heartfelt letter!';
+                }
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            filteredGifts.forEach((gift) => {
+                const sender = escapeHTML(gift.senderName || 'Family');
+                const recipient = escapeHTML(gift.recipientName || 'Everyone');
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'gift-box-btn group relative flex flex-col items-center p-3.5 rounded-2xl bg-white/85 hover:bg-white border border-slate-300/90 shadow-sm text-center focus:outline-none focus:ring-2 focus:ring-gold';
+
+                let statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">🔒 Dec 25</span>`;
+                if (unlocked) {
+                    statusBadge = gift.isOpened
+                        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">✓ Opened</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">✨ Unwrap!</span>`;
+                }
+
+                card.innerHTML = `
+                    <!-- Floating Hover Tag -->
+                    <div class="gift-hover-tooltip absolute -top-9 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-semibold whitespace-nowrap shadow-lg border border-gold/40">
+                        For: <span class="text-gold">${recipient}</span> • From: <span class="text-emerald-300">${sender}</span>
+                    </div>
+
+                    <div class="w-full flex items-center justify-between mb-1">
+                        <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[10px] font-bold truncate max-w-[95px]">
+                            To: ${recipient}
+                        </span>
+                        ${statusBadge}
+                    </div>
+
+                    <div class="my-1 transform group-hover:scale-105 transition-transform">
+                        ${renderCustomGiftBoxSVG(gift.decoration, 'w-18 h-18 sm:w-20 sm:h-20')}
+                    </div>
+
+                    <div class="w-full mt-1.5 pt-1.5 border-t border-slate-200/90 text-left">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">From</p>
+                        <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">${sender}</p>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openInspectGiftModal(gift));
+                grid.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 7. INSPECT / STRICT DEC 25 UNWRAP MODAL
+        // ==========================================
+        async function openInspectGiftModal(gift) {
+            selectedInspectGift = gift;
+            const modal = document.getElementById('modal-inspect-gift');
+            const previewEl = document.getElementById('inspect-box-preview');
+            const lockedView = document.getElementById('inspect-locked-view');
+            const unlockedView = document.getElementById('inspect-unlocked-view');
+
+            previewEl.innerHTML = renderCustomGiftBoxSVG(gift.decoration, 'w-28 h-28');
+            previewEl.classList.remove('animate-lid-pop');
+            lockedView.classList.add('hidden');
+            unlockedView.classList.add('hidden');
+
+            const sender = gift.senderName || 'Family Member';
+            const recipient = gift.recipientName || 'Everyone';
+            const dateStr = `Placed on ${formatShortDate(gift.createdAt)}`;
+
+            // STRICT ENFORCEMENT: Never reveal gift type or message before Dec 25, 2026
+            if (!isChristmasUnlocked()) {
+                playSound('locked');
+                document.getElementById('locked-recipient-name').textContent = recipient;
+                document.getElementById('locked-sender-name').textContent = sender;
+                document.getElementById('locked-date-label').textContent = dateStr;
+                updateAllCountdowns();
+                lockedView.classList.remove('hidden');
+            } else {
+                // On/After December 25: Reveal gift item & heartfelt message with lid pop, chimes & confetti!
+                playSound('unwrap');
+                launchConfetti(90);
+                void previewEl.offsetWidth;
+                previewEl.classList.add('animate-lid-pop');
+
+                const giftTypeObj = GIFT_TYPES.find(t => t.id === gift.giftType) || GIFT_TYPES[4];
+
+                document.getElementById('unlocked-recipient-name').textContent = recipient;
+                document.getElementById('unlocked-sender-name').textContent = sender;
+                document.getElementById('unlocked-date-label').textContent = dateStr;
+
+                document.getElementById('revealed-gift-icon').innerHTML = giftTypeObj.svg;
+                document.getElementById('revealed-gift-title').textContent = giftTypeObj.fullTitle;
+                
+                const detailEl = document.getElementById('revealed-gift-detail');
+                if (gift.giftDetail && gift.giftDetail.trim()) {
+                    detailEl.textContent = gift.giftDetail.trim();
+                    detailEl.classList.remove('hidden');
+                } else {
+                    detailEl.classList.add('hidden');
+                }
+
+                document.getElementById('unlocked-message-body').textContent = gift.message || '';
+                unlockedView.classList.remove('hidden');
+
+                // Mark gift as opened in Firestore
+                if (!gift.isOpened && db && gift.id) {
+                    try {
+                        const giftRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_gifts', gift.id);
+                        await updateDoc(giftRef, { isOpened: true });
+                    } catch (err) {
+                        console.error("Could not mark gift as opened:", err);
+                    }
+                }
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 8. LIVE COUNTDOWN LOOP
+        // ==========================================
+        function updateAllCountdowns() {
+            const unlocked = isChristmasUnlocked();
+            const remaining = getStrictUnlockTimestamp() - Date.now();
+            const formatted = formatCountdown(remaining);
+
+            const dot = document.getElementById('lock-status-dot');
+            const label = document.getElementById('lock-status-label');
+            const cdLabel = document.getElementById('countdown-label');
+            const cdTimer = document.getElementById('countdown-timer');
+            const modalTimer = document.getElementById('modal-countdown-timer');
+
+            if (unlocked) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                label.textContent = 'Christmas Day Unlocked!';
+                cdLabel.textContent = 'Status';
+                cdLabel.className = 'text-[10px] uppercase tracking-widest text-emerald-400 font-bold';
+                cdTimer.textContent = '🎄 Open Gifts!';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                label.textContent = 'Strictly Sealed Until Dec 25';
+                cdLabel.textContent = 'Unlocks Dec 25, 2026 in';
+                cdTimer.textContent = formatted;
+                if (modalTimer) modalTimer.textContent = formatted;
+            }
+        }
+
+        setInterval(updateAllCountdowns, 1000);
+
+        // ==========================================
+        // 9. GIVE A GIFT MODAL CUSTOMIZER UI
+        // ==========================================
+        function renderGiftCustomizerUI() {
+            // 1. Gift Item Cards (Balloons, Sweets, Chocolate, Money, Xmas Letter)
+            const itemContainer = document.getElementById('gift-item-picker');
+            itemContainer.innerHTML = '';
+            GIFT_TYPES.forEach((item) => {
+                const isSelected = draftGift.giftType === item.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `p-2.5 rounded-2xl border flex flex-col items-center gap-1.5 text-center transition-all ${
+                    isSelected
+                        ? 'bg-amber-500/20 border-gold ring-2 ring-gold/30 text-white'
+                        : 'bg-slate-900/90 border-white/10 hover:border-white/30 text-slate-300'
+                }`;
+                btn.innerHTML = `
+                    ${item.svg}
+                    <span class="text-[11px] font-bold leading-tight">${item.label}</span>
+                `;
+                btn.addEventListener('click', () => {
+                    draftGift.giftType = item.id;
+                    document.getElementById('gift-detail-input').placeholder = item.placeholder;
+                    renderGiftCustomizerUI();
+                });
+                itemContainer.appendChild(btn);
+            });
+
+            // 2. Box Color Swatches
+            const colorContainer = document.getElementById('picker-box-color');
+            colorContainer.innerHTML = '';
+            BOX_COLORS.forEach((c) => {
+                const isSelected = draftGift.boxColor === c.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.title = c.name;
+                btn.className = `w-8 h-8 rounded-full border-2 transition-transform ${
+                    isSelected ? 'border-gold scale-110 ring-2 ring-gold/40' : 'border-white/30 hover:scale-105'
+                }`;
+                btn.style.backgroundColor = c.swatch;
+                btn.addEventListener('click', () => {
+                    draftGift.boxColor = c.id;
+                    renderGiftCustomizerUI();
+                });
+                colorContainer.appendChild(btn);
+            });
+
+            // 3. Ribbon & Bow Style
+            const ribbonContainer = document.getElementById('picker-ribbon-style');
+            ribbonContainer.innerHTML = '';
+            RIBBON_STYLES.forEach((r) => {
+                const isSelected = draftGift.ribbonStyle === r.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold text-left truncate transition-all ${
+                    isSelected
+                        ? 'bg-white/15 border-gold text-gold'
+                        : 'bg-slate-900 border-white/10 text-slate-300 hover:border-white/25'
+                }`;
+                btn.textContent = r.name;
+                btn.addEventListener('click', () => {
+                    draftGift.ribbonStyle = r.id;
+                    renderGiftCustomizerUI();
+                });
+                ribbonContainer.appendChild(btn);
+            });
+
+            // 4. Box Pattern / Decoration
+            const patternContainer = document.getElementById('picker-box-pattern');
+            patternContainer.innerHTML = '';
+            BOX_PATTERNS.forEach((p) => {
+                const isSelected = draftGift.pattern === p.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-2.5 py-1 rounded-lg border text-[11px] font-medium transition-all ${
+                    isSelected
+                        ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
+                        : 'bg-slate-900 border-white/10 text-slate-300 hover:border-white/25'
+                }`;
+                btn.textContent = p.name;
+                btn.addEventListener('click', () => {
+                    draftGift.pattern = p.id;
+                    renderGiftCustomizerUI();
+                });
+                patternContainer.appendChild(btn);
+            });
+
+            // 5. Gift Tag Sticker
+            const stickerContainer = document.getElementById('picker-tag-sticker');
+            stickerContainer.innerHTML = '';
+            TAG_STICKERS.forEach((s) => {
+                const isSelected = draftGift.sticker === s.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.title = s.name;
+                btn.className = `px-2.5 py-1 rounded-lg border text-sm transition-all ${
+                    isSelected
+                        ? 'bg-white/20 border-gold scale-105'
+                        : 'bg-slate-900 border-white/10 hover:border-white/25'
+                }`;
+                btn.textContent = s.emoji;
+                btn.addEventListener('click', () => {
+                    draftGift.sticker = s.id;
+                    renderGiftCustomizerUI();
+                });
+                stickerContainer.appendChild(btn);
+            });
+
+            // 6. Update Live Miniature Preview
+            const previewEl = document.getElementById('live-box-preview');
+            previewEl.innerHTML = renderCustomGiftBoxSVG(draftGift, 'w-28 h-28');
+
+            const cName = BOX_COLORS.find(c => c.id === draftGift.boxColor)?.name || '';
+            const rName = RIBBON_STYLES.find(r => r.id === draftGift.ribbonStyle)?.name || '';
+            document.getElementById('live-preview-summary').textContent = `${cName} • ${rName}`;
+        }
+
+        // ==========================================
+        // 10. EVENT LISTENERS
+        // ==========================================
+        // Quick Name Chips in Give Gift Modal
+        document.querySelectorAll('.quick-name-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                const targetId = chip.parentElement.getAttribute('data-quick-target');
+                const input = document.getElementById(targetId);
+                if (input) input.value = chip.textContent.trim();
+            });
+        });
+
+        // Open / Close Give Gift Modal
+        const openGiveModal = () => {
+            renderGiftCustomizerUI();
+            document.getElementById('modal-give-gift').classList.remove('hidden');
+        };
+        document.getElementById('open-give-gift-btn').addEventListener('click', openGiveModal);
+        document.getElementById('shelf-add-gift-btn').addEventListener('click', openGiveModal);
+        document.getElementById('empty-add-gift-btn').addEventListener('click', openGiveModal);
+
+        document.getElementById('close-give-modal').addEventListener('click', () => {
+            document.getElementById('modal-give-gift').classList.add('hidden');
+        });
+
+        // Character counter
+        document.getElementById('gift-message').addEventListener('input', (e) => {
+            document.getElementById('msg-char-count').textContent = `${e.target.value.length} / 450`;
+        });
+
+        // Submit Family Gift to Firestore (`family_gifts`)
+        document.getElementById('give-gift-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!db) {
+                showToast("Database unavailable.", "error");
+                return;
+            }
+
+            const senderName = document.getElementById('gift-sender').value.trim();
+            const recipientName = document.getElementById('gift-recipient').value.trim();
+            const giftDetail = document.getElementById('gift-detail-input').value.trim();
+            const message = document.getElementById('gift-message').value.trim();
+
+            if (!senderName || !recipientName || !message) return;
+
+            const submitBtn = document.getElementById('submit-gift-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Wrapping & placing under the family tree...";
+
+            try {
+                await authReadyPromise;
+                if (!currentUser) throw new Error("Not authenticated");
+
+                const familyGiftsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'family_gifts');
+                await addDoc(familyGiftsColRef, {
+                    senderName,
+                    recipientName,
+                    giftType: draftGift.giftType,
+                    giftDetail,
+                    message,
+                    decoration: {
+                        boxColor: draftGift.boxColor,
+                        ribbonStyle: draftGift.ribbonStyle,
+                        pattern: draftGift.pattern,
+                        sticker: draftGift.sticker
+                    },
+                    isOpened: false,
+                    createdAt: Date.now()
+                });
+
+                document.getElementById('give-gift-form').reset();
+                document.getElementById('msg-char-count').textContent = '0 / 450';
+                document.getElementById('modal-give-gift').classList.add('hidden');
+                playSound('place');
+                launchConfetti(55);
+                showToast(`Gift from ${senderName} for ${recipientName} placed under the tree! 🎁`);
+            } catch (err) {
+                console.error("Error placing family gift:", err);
+                showToast("Could not place gift. Please try again.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Wrap & Place Under the Family Tree 🎄";
+            }
+        });
+
+        // Edit Family Header Modal
+        document.getElementById('edit-family-title-btn').addEventListener('click', () => {
+            document.getElementById('family-title-input').value = document.getElementById('family-tree-heading').textContent.trim();
+            document.getElementById('modal-edit-title').classList.remove('hidden');
+        });
+        document.getElementById('close-title-modal').addEventListener('click', () => {
+            document.getElementById('modal-edit-title').classList.add('hidden');
+        });
+        document.getElementById('edit-title-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const newTitle = document.getElementById('family-title-input').value.trim();
+            if (!newTitle || !db) return;
+
+            try {
+                await authReadyPromise;
+                if (!currentUser) return;
+                const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'family_tree_meta', 'main');
+                await setDoc(settingsDocRef, { title: newTitle, updatedAt: Date.now() }, { merge: true });
+                document.getElementById('modal-edit-title').classList.add('hidden');
+                showToast("Family tree title updated! ✨");
+            } catch (err) {
+                console.error("Error updating title:", err);
+                showToast("Could not save family title.", "error");
+            }
+        });
+
+        // Close Inspect Gift Modal
+        const closeInspectModal = () => {
+            document.getElementById('modal-inspect-gift').classList.add('hidden');
+            selectedInspectGift = null;
+        };
+        document.getElementById('close-inspect-modal').addEventListener('click', closeInspectModal);
+        document.getElementById('locked-ok-btn').addEventListener('click', closeInspectModal);
+        document.getElementById('unlocked-done-btn').addEventListener('click', closeInspectModal);
+
+        // ==========================================
+        // 10B. FESTIVE WEB AUDIO CHIMES & CONFETTI
+        // ==========================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, duration, startTime, type = 'sine', volume = 0.08) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.04);
+        }
+
+        function playSound(kind) {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            if (kind === 'place') {
+                playTone(523.25, 0.25, now, 'triangle', 0.07);
+                playTone(659.25, 0.25, now + 0.09, 'triangle', 0.07);
+                playTone(783.99, 0.4, now + 0.18, 'sine', 0.08);
+            } else if (kind === 'locked') {
+                playTone(329.63, 0.12, now, 'sine', 0.05);
+                playTone(293.66, 0.16, now + 0.08, 'sine', 0.04);
+            } else if (kind === 'unwrap') {
+                const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+                notes.forEach((n, idx) => {
+                    playTone(n, 0.45, now + idx * 0.07, 'triangle', 0.075);
+                });
+            }
+        }
+
+        document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
+            showToast(soundEnabled ? "Festive sounds enabled 🔔" : "Sounds muted 🔇");
+        });
+
+        // Copy Family Link for WhatsApp / Group Chats
+        document.getElementById('copy-link-btn').addEventListener('click', () => {
+            const url = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast("Copied! Share it in your family group chat 🎄");
+            } catch (err) {
+                showToast("Copy the URL from your browser address bar.", "error");
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // Optional Shared Family Passcode Gate
+        let familyPasscode = '';
+        const SESSION_UNLOCK_KEY = `family_tree_unlocked_${appId}`;
+
+        function updatePasscodeGateUI() {
+            const gate = document.getElementById('passcode-gate');
+            const statusEl = document.getElementById('settings-passcode-status');
+
+            if (familyPasscode) {
+                statusEl.textContent = 'Enabled (Protected)';
+                statusEl.className = 'text-xs font-bold text-amber-300';
+                const saved = sessionStorage.getItem(SESSION_UNLOCK_KEY);
+                if (saved !== familyPasscode) {
+                    gate.classList.remove('hidden');
+                } else {
+                    gate.classList.add('hidden');
+                }
+            } else {
+                statusEl.textContent = 'Disabled (Open)';
+                statusEl.className = 'text-xs font-bold text-emerald-300';
+                gate.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('passcode-gate-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = document.getElementById('gate-passcode-input').value.trim();
+            const errEl = document.getElementById('gate-error-msg');
+            if (entered === familyPasscode) {
+                sessionStorage.setItem(SESSION_UNLOCK_KEY, familyPasscode);
+                errEl.classList.add('hidden');
+                document.getElementById('passcode-gate').classList.add('hidden');
+                document.getElementById('gate-passcode-input').value = '';
+                playSound('place');
+                showToast("Welcome to the Family Christmas Tree! 🎄");
+            } else {
+                errEl.classList.remove('hidden');
+                playSound('locked');
+            }
+        });
+
+        document.getElementById('open-settings-btn').addEventListener('click', () => {
+            document.getElementById('settings-passcode-input').value = familyPasscode;
+            document.getElementById('modal-settings').classList.remove('hidden');
+        });
+        document.getElementById('close-settings-modal').addEventListener('click', () => {
+            document.getElementById('modal-settings').classList.add('hidden');
+        });
+        document.getElementById('settings-passcode-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!db) return;
+            const newPasscode = document.getElementById('settings-passcode-input').value.trim();
+            try {
+                await authReadyPromise;
+                if (!currentUser) return;
+                const treeSettingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'tree');
+                await setDoc(treeSettingsDocRef, { passcode: newPasscode, updatedAt: Date.now() }, { merge: true });
+                if (newPasscode) {
+                    sessionStorage.setItem(SESSION_UNLOCK_KEY, newPasscode);
+                    showToast("Family passcode saved! 🔒");
+                } else {
+                    sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+                    showToast("Family passcode disabled. Tree is now open.");
+                }
+                document.getElementById('modal-settings').classList.add('hidden');
+            } catch (err) {
+                console.error("Error saving passcode:", err);
+                showToast("Could not update passcode.", "error");
+            }
+        });
+        document.getElementById('disable-passcode-btn').addEventListener('click', async () => {
+            if (!db) return;
+            try {
+                await authReadyPromise;
+                if (!currentUser) return;
+                const treeSettingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'tree');
+                await setDoc(treeSettingsDocRef, { passcode: '', updatedAt: Date.now() }, { merge: true });
+                sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+                document.getElementById('settings-passcode-input').value = '';
+                document.getElementById('modal-settings').classList.add('hidden');
+                showToast("Family passcode disabled.");
+            } catch (err) {
+                console.error("Error disabling passcode:", err);
+                showToast("Could not disable passcode.", "error");
+            }
+        });
+
+        // Confetti Burst Animation
+        let confettiParticles = [];
+        let confettiAnimating = false;
+
+        function launchConfetti(count = 65) {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#e03e52', '#f6c85f', '#10b981', '#ffffff', '#fde047'];
+            const originX = canvas.width / 2;
+            const originY = canvas.height * 0.42;
+
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 8 + 4;
+                confettiParticles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3.5,
+                    size: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    alpha: 1,
+                    decay: Math.random() * 0.012 + 0.008
+                });
+            }
+
+            if (!confettiAnimating) {
+                confettiAnimating = true;
+                function step() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    confettiParticles = confettiParticles.filter(p => p.alpha > 0.02);
+                    for (const p of confettiParticles) {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.22;
+                        p.vx *= 0.99;
+                        p.rotation += p.rotSpeed;
+                        p.alpha -= p.decay;
+
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, p.alpha);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                        ctx.restore();
+                    }
+                    if (confettiParticles.length > 0) {
+                        requestAnimationFrame(step);
+                    } else {
+                        confettiAnimating = false;
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                }
+                requestAnimationFrame(step);
+            }
+        }
+
+        // ==========================================
+        // 11. AMBIENT FALLING SNOW CANVAS
+        // ==========================================
+        function initSnowfall() {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            const flakes = Array.from({ length: 75 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.6 + 0.8,
+                speedY: Math.random() * 0.75 + 0.25,
+                speedX: Math.random() * 0.4 - 0.2,
+                opacity: Math.random() * 0.6 + 0.2
+            }));
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                for (const f of flakes) {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    ctx.fill();
+
+                    f.y += f.speedY;
+                    f.x += f.speedX;
+
+                    if (f.y > height) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // ==========================================
+        // 12. BOOTSTRAP ON LOAD
+        // ==========================================
+        window.addEventListener('load', () => {
+            initSnowfall();
+            updateAllCountdowns();
+            initSharedFamilyTree();
+        });
+    </script>
+</body>
+</html>
